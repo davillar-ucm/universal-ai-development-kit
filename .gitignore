@@ -1,0 +1,14 @@
+# Private working files, never published
+/[Pp][Rr][Oo][Jj][Ee][Cc][Tt].md
+/CLAUDE.local.md
+/docs/STATUS.md
+/plugins/kit/evals/results/
+
+# Claude Code per-user files
+/.claude/settings.local.json
+/.claude/worktrees/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini

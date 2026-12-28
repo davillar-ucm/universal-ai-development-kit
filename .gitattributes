@@ -1,0 +1,2 @@
+# Scripts and hooks must run in Git Bash, macOS and Linux: LF everywhere
+* text=auto eol=lf
