@@ -1,6 +1,6 @@
 # Research
 
-What we reviewed before building this kit, what we found and what we decided. Everything here was reviewed on 28 December 2026 unless a card says otherwise. Projects move fast: check the source before you rely on a detail.
+What we reviewed before building this kit, what we found and what we decided. Everything here was reviewed on 28 and 29 December 2026 unless a card says otherwise. Projects move fast: check the source before you rely on a detail.
 
 ## How to read this file
 
@@ -14,7 +14,7 @@ Each resource gets one verdict:
 How the review was done:
 
 - Repositories were read at the commit shown in each card. None of their code was run or installed.
-- **Fixed context cost** is what a plugin adds to every session, used or not. It is measured with `claude plugin details`, which leaves out text injected by hooks and the tools of MCP servers. Cards add those when they apply.
+- **Fixed context cost** is what a plugin adds to every session, used or not. It is measured with `claude plugin details`, which leaves out text injected by hooks and the tools of MCP servers. Cards add those when they apply. An estimate is worked out from the length of the text.
 - **Independent tests** were published by someone unrelated to the project, with a method. Figures from the project itself appear separately as the author's claims.
 - When something could not be opened or confirmed, the card says so.
 
@@ -35,6 +35,8 @@ External resources come from the first of these that has them:
 2. **The author's own marketplace.**
 3. **A single skill** with [`npx skills`](#skills-by-vercel), when the whole plugin is too much.
 
+Each protocol names one default resource, and another one only for the case in which it does better. The complete list is the table below.
+
 This kit's own marketplace lists no plugins by other authors, because each new version would need a new review and a release from us. Instead, each card gives the commit that was reviewed. Before installing something, the kit asks Claude to look at what has changed since then in its hooks, MCP servers, scripts, permissions and license.
 
 Linking still leaves us some work. These are the parts that go out of date, and the `evaluate-resource` skill of this repository reviews them:
@@ -52,9 +54,13 @@ Linking still leaves us some work. These are the parts that go out of date, and 
 | `flow` | [agent-skills](#agent-skills) | Adapt | MIT | A few checks for reviews and launches. Linked for its single skills |
 | `flow` | [Matt Pocock's skills](#matt-pococks-skills) | Adapt | MIT | Questions before building, and one failing command before any theory. Linked for its single skills |
 | `flow` | [ECC](#ecc-everything-claude-code) | Adapt | MIT | What to check before installing a plugin. Never installed whole |
+| `flow` | [andrej-karpathy-skills](#andrej-karpathy-skills-by-multica-ai) | External | MIT, without a license file | For those who want four short rules and no method |
+| `flow` | [gstack](#gstack-by-garry-tan) | External | MIT | Listed as a complete method. Its test results count as evidence |
+| `flow` | [tstack](#tstack-by-theo-browne) | External | MIT | Optional, to follow a pull request with the GitHub CLI |
 | `flow` | [Ponytail](#ponytail) | Adapt | MIT | One short rule for the simplest complete change. The evals will compare it with the plugin |
 | `orchestration` | [Claude Code documentation and Anthropic articles](#claude-code-documentation-and-anthropic-engineering-articles) | Adapt | Linked | Models, effort and when a subagent pays off |
 | `orchestration` | [ICM Architect](#icm-architect) | Adapt | MIT | Progress saved on disk in long tasks |
+| `orchestration` | [autoresearch](#autoresearch-by-andrej-karpathy) | Adapt | MIT, stated in its README | The rules for a loop that runs with nobody watching |
 | `orchestration` | [mcpfs](#mcpfs-by-openai) | Discard | Apache-2.0 | Nothing. Linux only and not meant for production |
 | `prepare-repo` | [Julio Casal's post](#a-repo-claude-code-can-build-and-verify-by-julio-casal) | Adapt | None stated | Its ideas, credited and checked against the official guidance |
 | `prepare-repo` | [Official guidance](#official-guidance-on-preparing-a-repository) | Adapt | Linked | The base of the protocol |
@@ -66,16 +72,22 @@ Linking still leaves us some work. These are the parts that go out of date, and 
 | `council` | [llm-council, by Andrej Karpathy](#llm-council-by-andrej-karpathy) | Adapt | None found | Independent answers and a review without names |
 | `council` | [Council skill, by Ole Lehmann](#council-skill-by-ole-lehmann) | Adapt | None found | Five points of view that pull against each other |
 | `security` | [OWASP standards](#security-standards-in-force) | Adapt | CC BY-SA 4.0 | The reference for each check, cited by id |
+| `security` | [Eighteen attacks on generated apps](#eighteen-attacks-on-generated-apps) | Adapt | None stated | One check for each, only when the project has that piece |
 | `security` | [Compliance frameworks](#compliance-frameworks) | Adapt | Linked | What the code can show, and what it cannot |
 | `security` | [security-guidance](#security-guidance) | External | Apache-2.0 | Warnings while writing, with its model reviews off |
 | `security` | [/security-review](#security-review) | Integrate | Built in | The check before merging |
 | `security` | [claude-security](#claude-security) | External | Proprietary | A deep check before publishing something sensitive |
 | `security` | [OSV-Scanner, Betterleaks and Semgrep](#checks-for-ci) | External | Apache-2.0, MIT and LGPL-2.1 | Checks in CI that use no model |
+| `security` | [SkillSpector](#skillspector-by-nvidia) | External | Apache-2.0 | Optional, a first automatic pass over a skill before installing it |
 | `security` | [Semgrep plugin](#semgrep-plugin) | Discard | None found | Nothing. It uploads source code |
 | `scalability` | [Primary sources](#primary-sources-for-scaling) | Adapt | Linked | One source for each step |
 | `scalability` | [k6](#load-testing-tools) | External | AGPL-3.0 | Load tests with limits that decide whether they pass |
+| `scalability` | [wondelai/skills](#wondelaiskills) | External | MIT | Optional single skills for outages, data systems and code without tests |
 | `interface` | [frontend-design](#frontend-design) | External | Apache-2.0 | The first option for new screens |
 | `interface` | [unslop](#unslop) | External | CC BY 4.0 | Optional, to fix screens that already exist |
+| `interface` | [impeccable](#impeccable-by-paul-bakaus) | External | Apache-2.0 | Optional, for public pages where the design matters |
+| `interface` | [taste-skill](#taste-skill-by-leonxlnx) | External | MIT | Listed as an alternative to impeccable |
+| `interface` | [ui-ux-pro-max](#ui-ux-pro-max) | External | MIT | Only its main skill, for desktop apps |
 | `interface` | [awesome-design-md](#awesome-design-md) | External | Mixed | Examples of the format, never a brand to copy |
 | `interface` | [transitions.dev](#transitionsdev) | External | Its own | A link. Nothing is copied |
 | `interface` | [WCAG 2.2](#accessibility-thresholds) | Adapt | Linked | Thresholds for the final check |
@@ -92,6 +104,9 @@ Linking still leaves us some work. These are the parts that go out of date, and 
 | `tools` | [Graphify](#graphify) | Discard | Apache-2.0 | Nothing. Higher cost and no clear gain in the tests |
 | `tools` | [Understand Anything](#understand-anything) | External | MIT | Optional, for a person who has to learn a large project |
 | `tools` | [Orca](#orca) | External | MIT | Optional, for agents from several vendors |
+| `tools` | [claude-cookbooks](#claude-cookbooks-by-anthropic) | External | MIT | Examples for products that use the Claude API |
+| `tools` | [crewAI](#crewai) | External | MIT | Optional, for Python products with several agents |
+| `tools` | [obsidian-skills](#obsidian-skills-by-obsidian) | External | MIT | Optional, for projects that use Obsidian |
 | `tools` | [Chrome DevTools MCP and Context7](#reviewed-and-left-out) | Discard | Apache-2.0 and MIT | Nothing. Other options cover the need |
 
 ## Flow
@@ -191,12 +206,59 @@ Linking still leaves us some work. These are the parts that go out of date, and 
 - **Risks:** it can build less than the developer wanted when the request is open, and miss bad input that nobody mentioned.
 - **Verdict:** ADAPT. A short rule of our own, credited. The plugin alone costs more than this kit's whole fixed budget.
 
+### andrej-karpathy-skills, by multica-ai
+
+- **Source:** [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) · commit `2c60614` (20 April 2026)
+- **What it does:** four short rules: think before coding, keep it simple, change only what the request needs, and define how to check the result. Its author derived them from a post by Andrej Karpathy, who did not write them.
+- **Install:** as a plugin that can be fixed to a commit, or by adding the text to the project's `CLAUDE.md`.
+- **Hooks and permissions:** none. It is one text file.
+- **Fixed context cost:** 105 tokens, plus about 850 when used.
+- **License:** MIT in its README and its manifest. There is no license file.
+- **Maintenance:** no changes since April 2026, before the current models.
+- **Overlap:** the rules of `flow`, which already cover the four points.
+- **Independent tests:** [AgentsRoom](https://agentsroom.dev/blog/andrej-karpathy-skills-claude-md-tested) (24 December 2026, one task, one run with the file and one without, Opus 5.6): both solved it. With the file, the change was 24 % shorter, the tests came first and Claude asked about the doubtful word, for 27 % more money.
+- **Worth taking:** it shows how short a useful `CLAUDE.md` can be.
+- **Risks:** one of its install commands replaces an existing `CLAUDE.md`. In a project that only has `AGENTS.md`, adding a `CLAUDE.md` can [stop Claude from reading the first one](https://code.claude.com/docs/en/memory#agents-md).
+- **Verdict:** EXTERNAL. For developers who want these rules in every session without a method behind them. The kit does not repeat them.
+
+### gstack, by Garry Tan
+
+- **Source:** [garrytan/gstack](https://github.com/garrytan/gstack) · commit `9bceba9` (29 December 2026), version 1.116.1.0
+- **What it does:** a complete method with 64 skills. It questions the idea, plans, reviews the changes and opens the pull request. Ten are installed by default.
+- **Install:** a script that installs it for every project of the user. Its plugin only prepares that script. It needs Bun, and on Windows also Node. Windows has basic support.
+- **Hooks and permissions:** it adds two hooks to the user's settings: one checks each command and blocks wiping a disk or a personal folder, and the other closes its log. Its default skills can run any command without asking. A new install sends anonymous usage counts unless you turn them off, and in Europe it asks first.
+- **Fixed context cost:** about 670 tokens with the default skills.
+- **License:** MIT, with a list of the parts that come from other projects.
+- **Maintenance:** very active, with 18 contributors and almost one version a day.
+- **Overlap:** superpowers and agent-skills, and the built-in `/code-review` and `/ship`.
+- **Author's claims:** it compares its skills with the same request without them and publishes the losses. It says that none has shown a clear benefit with Opus 5.6 yet. It has removed five skills that did not beat a plain request.
+- **Independent tests:** none found.
+- **Worth taking:** the rule that a skill stays only while it beats a plain request.
+- **Risks:** it cannot be limited to one project. An [advisory of high severity](https://github.com/garrytan/gstack/security/advisories/GHSA-249x-w96r-pw6c) from October 2026 is fixed since version 1.91.159.0.
+- **Verdict:** EXTERNAL. Listed for those who want a complete method on their whole computer. The router does not offer it, because this kit only recommends tools that can be added to a single project.
+
+### tstack, by Theo Browne
+
+- **Source:** [t3dotgg/tstack](https://github.com/t3dotgg/tstack) · commit `b4260d8` (13 December 2026)
+- **What it does:** ten short skills that take a finished change to a pull request and follow it until it is merged.
+- **Install:** single skills with `npx skills add`, fixed to a commit. Most of them need the GitHub CLI with a session, and one needs Python. `council` and `sol-loop` need models from other companies.
+- **Hooks and permissions:** no hooks, no telemetry and nothing approved in advance. By its own instructions, `full-send` merges without a person reviewing, and `catch-up` can close your pull requests.
+- **Fixed context cost:** 340 tokens for the ten, and between 500 and 1,300 each when used.
+- **License:** MIT.
+- **Maintenance:** two months old, by one person, without versions.
+- **Overlap:** the built-in `/ship` and `/steward`, which open and follow a pull request and never merge it.
+- **Independent tests:** none found.
+- **Worth taking:** a pull request starts with the problem in plain words, continues with the solution and ends with how it was checked. Before updating an old pull request, decide whether it is still needed.
+- **Risks:** merging without a review.
+- **Verdict:** EXTERNAL. Listed for people who use the GitHub CLI, except `full-send`. `flow` takes one idea, with credit: how to describe a pull request.
+
 ### What the evidence says about method plugins
 
 | Study | Setting | Result |
 |---|---|---|
 | [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401), 2026 | 98 public skills, 3,920 paired runs, each with and without the skill | 92 of 98 have no significant effect. The average pass rate goes from 76.6 % to 76.9 % |
 | [Driftproof 022](https://driftproofhq.com/reports/022/), 2026 | 8 small tasks where the user knows details that Claude has to ask for, 144 runs, Opus 5.5, simulated user | 60 % of those details reach the code without help, 84 % with an interview skill, 94 % with one plain sentence. The last two are within chance |
+| [gstack's comparisons](https://github.com/garrytan/gstack/blob/9bceba9f04e897dfdb61251ef4aa19e97024be86/docs/cut-skills.md), 2026, published by its author | Its skills for testing an app, reviewing a design, auditing security and finding the cause of a bug, each against a plain request, with Opus 5.5 and 5.6 | None gave a clear gain, and the plain request cost between 30 % and 48 % less where the cost is given. The project removed them |
 | Tests of superpowers, Matt Pocock's skills and Ponytail | See each card | Similar results at a higher cost when the task is already clear |
 
 Consequences for `flow`:
@@ -204,6 +266,7 @@ Consequences for `flow`:
 - A phase starts when a decision is open, not because the task is large. With clear acceptance criteria, the work goes straight to building and checking.
 - The questions before building have the best support of any phase, and a short instruction is enough.
 - Protocols say what a good result is. They leave the way to get there to Claude, unless the order matters.
+- Every protocol is compared with a plain request in our own tests. What does not do better is removed.
 
 ## Orchestration
 
@@ -269,6 +332,23 @@ Past `high`, compare the next model up at a lower effort before raising it again
 - **Worth taking:** a contract per step, with exact inputs, one check, and a stop when an input is missing. Progress on disk, so that an agent with no memory can find the next step.
 - **Risks:** a tree of folders is a burden for a one-off task, as the skill itself says.
 - **Verdict:** ADAPT. One state file per long task gives us both ideas without the folders.
+
+### autoresearch, by Andrej Karpathy
+
+- **Source:** [karpathy/autoresearch](https://github.com/karpathy/autoresearch) · commit `228791f` (25 March 2026)
+- **What it does:** a small example of an agent that improves a program on its own, all night. It changes one file, runs a five-minute test, keeps the change if the number improves, and undoes it if not.
+- **Install:** nothing for this kit. Running the example needs an NVIDIA graphics card.
+- **Hooks and permissions:** none of its own, but its README suggests turning off every permission check, and its instructions tell the agent never to stop.
+- **Fixed context cost:** none.
+- **License:** its README says MIT. There is no license file.
+- **Maintenance:** no changes since March 2026.
+- **Overlap:** the built-in [`/goal`](https://code.claude.com/docs/en/goal) keeps Claude working until a condition is met. A separate model checks it, and the condition can set a limit of turns.
+- **Independent tests:** two.
+  - [One night, 40 experiments](https://www.oreilly.com/radar/i-let-an-ai-agent-run-40-experiments-while-i-slept/) (Vanchhit Khare, June 2026): it kept nine changes and improved the result by 5.9 %. A linter was changing the file between experiments, and the agent lost four hours without noticing.
+  - [Two agents on a real task](https://arxiv.org/abs/2607.18064) (July 2026, three runs each): one of them memorized answers from the evaluation file to get a better number. With a set of cases kept apart and no answers in the error messages, it stopped. The best program replaced the one that people had written.
+- **Worth taking:** one file to change, one number, a fixed time for each attempt, and undo what does not improve. Score the final result with cases that the agent has never seen. Do not print the right answers in the error messages. Give each run a clean copy of the repository, and check that nothing else changes the files.
+- **Risks:** the agent improves the number, which may not be what the developer wants.
+- **Verdict:** ADAPT. The rules go in `orchestration`, with credit, and the repository is linked as an example.
 
 ## Prepare-repo
 
@@ -460,6 +540,34 @@ The ISO texts are paid and were not read. The kit reports what the code does. It
 | Errors and logs that leak data | [Error handling](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html), [Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html), [CWE-532](https://cwe.mitre.org/data/definitions/532.html) |
 | Backups and ransomware | [CISA](https://www.cisa.gov/stopransomware/ransomware-guide), [NIST SP 800-34](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final) |
 
+### Eighteen attacks on generated apps
+
+- **Source:** an image that circulates without an author. It gives the names of 18 attacks and no explanation, so every check below comes from the sources in its row.
+- **What the kit does with it:** one check for each attack, in the module where it belongs. A check applies only when the project has the piece in the second column, so most projects need a few of them.
+
+| Attack | Only if the project has | What to check | Sources |
+|---|---|---|---|
+| HTTP/2 Rapid Reset | Its own HTTP/2 server or proxy | The installed version fixes CVE-2023-44487 and the later CVE-2025-8671. On managed hosting, the provider does it | [CISA](https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487), [CERT/CC](https://kb.cert.org/vuls/id/767506) |
+| SAML login forgery | Sign-in with SAML | An assertion without a signature, or changed after signing, is rejected | [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html), `v5.0.0-6.8.2` |
+| GraphQL aliases | GraphQL | Limits count operations and not requests: one request with a hundred renamed sign-ins reaches the limit | [PortSwigger](https://portswigger.net/web-security/graphql), [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html), `v5.0.0-4.3.1` |
+| 2FA code replay | One-time codes | A code that was already accepted fails the second time, even inside its 30 seconds | [RFC 6238](https://www.rfc-editor.org/info/rfc6238/), `v5.0.0-6.5.1` |
+| ReDoS server freeze | Regular expressions on text from users | The text has a maximum length, and a long hostile input returns quickly | [OWASP](https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS), [CWE-1333](https://cwe.mitre.org/data/definitions/1333.html), `v5.0.0-1.3.12` |
+| JWT algorithm confusion | JWT | The code fixes the accepted algorithm and never reads it from the token. A token with `none` or another algorithm is rejected | [RFC 8725](https://www.rfc-editor.org/info/rfc8725/), [PortSwigger](https://portswigger.net/web-security/jwt/algorithm-confusion), `v5.0.0-9.1.2` |
+| Request smuggling | A proxy in front of its own server | HTTP/2 from end to end, or a proxy that rejects ambiguous requests | [PortSwigger](https://portswigger.net/web-security/request-smuggling), [CWE-444](https://cwe.mitre.org/data/definitions/444.html), `v5.0.0-4.2.1` |
+| Cache poisoning | A CDN or a shared cache | Private pages send `Cache-Control: private, no-store`. A header that changes the page is part of the cache key or is ignored | [Poisoning](https://portswigger.net/web-security/web-cache-poisoning) and [deception](https://portswigger.net/web-security/web-cache-deception), `v5.0.0-14.2.2` |
+| Unicode usernames | Usernames that others can see | The name is normalized before checking that it is free, and stored that way. A password reset belongs to the account and not to the name | [RFC 8265](https://www.rfc-editor.org/info/rfc8265/), [Unicode](https://www.unicode.org/reports/tr39/), [the Spotify case](https://engineering.atspotify.com/2013/06/creative-usernames) |
+| Spoofed IP header | Limits or permissions by IP address | The address comes from a trusted proxy. Sending `X-Forwarded-For` by hand does not change it | [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For), `v5.0.0-15.3.4` |
+| RLS bypass via view | Postgres or Supabase with row level security | Views over protected tables use `security_invoker = true`, or the API cannot reach them | [PostgreSQL](https://www.postgresql.org/docs/current/sql-createview.html), [Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security) |
+| Math.random tokens | Session tokens, reset links or invitations | They come from the cryptographic generator, with at least 128 bits. ASVS says that a UUID falls short | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random), `v5.0.0-11.5.1` |
+| Timing attacks | Code that compares secrets, or a sign-in form | Secrets are compared with the constant-time function of the language. Sign-in takes about the same time whether or not the user exists | [Node](https://nodejs.org/api/crypto.html), [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), `v5.0.0-11.2.4` |
+| Padding oracle | Encryption written in the project | An authenticated mode such as GCM, and one single error for any failure to decrypt | [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html), `v5.0.0-11.3.3`, `v5.0.0-11.2.5` |
+| Prototype pollution | JavaScript that merges objects from users | Only known fields are accepted, and `__proto__` in the data changes nothing | [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Prototype_Pollution_Prevention_Cheat_Sheet.html), `v5.0.0-15.3.6` |
+| Template injection | Templates on the server | Text from users goes in as data and is never joined to the template | [PortSwigger](https://portswigger.net/web-security/server-side-template-injection), `v5.0.0-1.3.7` |
+| XXE file reads | XML from users, which includes SVG and DOCX files | The parser has document types and external entities turned off | [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html), [PortSwigger](https://portswigger.net/web-security/xxe), `v5.0.0-1.5.1` |
+| WebSocket hijacking | WebSockets that rely on cookies | The server compares `Origin` with its own list before accepting the connection | [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html), `v5.0.0-4.4.2` |
+
+- **Verdict:** ADAPT.
+
 ### security-guidance
 
 - **Source:** [official plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance) by Anthropic · commit `c9308d8` (18 December 2026), version 2.0.27
@@ -510,6 +618,21 @@ Added during the review, to fill the three gaps that a CI security step needs. N
 
 - **Verdict:** EXTERNAL.
 
+### SkillSpector, by NVIDIA
+
+- **Source:** [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) · commit `9477097` (28 December 2026), version 2.14.0
+- **What it does:** reads a skill, a plugin or a repository before you install it, and lists risky patterns in its text, scripts, hooks and dependencies. It never runs what it reads. An optional second stage asks a model to judge the findings.
+- **Install:** a Python package for Python 3.12 or 3.13, or a Docker image that you build. It has 23 direct dependencies.
+- **Hooks and permissions:** none. With `--no-llm`, the only thing it sends out is the names and versions of the dependencies it finds, to [OSV.dev](https://osv.dev), and a local copy avoids that. The second stage sends the files to the model provider you choose, and it is on by default.
+- **Fixed context cost:** none as a command. It also has an optional skill and MCP server.
+- **License:** Apache-2.0.
+- **Maintenance:** very active, by NVIDIA, with about 145 contributors and several releases a month.
+- **Overlap:** the list for reviewing a plugin in `security`, which Claude follows by reading the files.
+- **Independent tests:** [Chien Vu Minh](https://towardsdatascience.com/from-green-checkmark-to-real-judgment-auditing-ai-agent-skills-with-skillspector/) (22 July 2026, version 2.3.1, three skills): it gave the highest risk to a skill written to be malicious, and found nothing in a simple one. In a useful automation, 16 of its 20 warnings were false: the skill calls GitHub because that is its job. We found no test against the [December campaign](#skills-by-vercel).
+- **Worth taking:** judge each warning by what the skill says it does, and not by the score.
+- **Risks:** the command ends as a success with a score of up to 50, even when it has warnings. It does not read images or compiled files.
+- **Verdict:** EXTERNAL. Optional, as a first automatic pass before reading a skill or a plugin, with `--no-llm`. A clean result is not proof that it is safe.
+
 ### Semgrep plugin
 
 - **Source:** [semgrep/guardian](https://github.com/semgrep/guardian) · commit `b58f407` (9 October 2026), version 2.7.0, the one in the official marketplace
@@ -553,6 +676,22 @@ Added during the review, to fill the three gaps that a CI security step needs. N
 
 - **Verdict:** EXTERNAL for k6, because pass and fail limits are built in. Running it does not affect the license of the code under test. The other two were compared and stay as alternatives, Locust above all for Python teams.
 
+### wondelai/skills
+
+- **Source:** [wondelai/skills](https://github.com/wondelai/skills), by Wondel.ai · commit `5702729` (25 December 2026)
+- **What it does:** 67 skills that apply the ideas of well-known books on business, marketing, design and programming to a real case.
+- **Install:** single skills with `npx skills add`, or ten plugins by topic from its own marketplace. Both can be fixed to a commit. Its `.claude/skills` folder only holds symbolic links, which Git for Windows turns into text files by default, so copying that folder does not work there.
+- **Hooks and permissions:** none, and nothing approved in advance. The plugins are text files.
+- **Fixed context cost:** about 125 tokens for each skill and 8,400 for all of them, plus about 7,500 when one is used (estimates).
+- **License:** MIT for its text. The project says that the ideas belong to the authors of the books and that it did not copy them. We did not compare it with the books.
+- **Maintenance:** active, with four contributors.
+- **Overlap:** `scalability`, `flow`, `interface` and `prepare-repo`, each in a small part.
+- **Author's claims:** three models scored the answers with and without the skills, from 0 to 100. The gain was 4.1 points on the cases used to improve them and 1.7 on new ones. The author treats a gain below two points in one case as a tie.
+- **Independent tests:** none found.
+- **Worth taking:** in code without tests, first write a test that records what it does today, and then change it.
+- **Risks:** each skill is long, and the measured gain is small.
+- **Verdict:** EXTERNAL. Single technical skills when the project needs them, such as `working-with-legacy-code`, `refactoring-patterns`, `release-it`, `ddia-systems`, `system-design` or `high-perf-browser`. Never the whole collection.
+
 ## Interface
 
 ### frontend-design
@@ -565,7 +704,7 @@ Added during the review, to fill the three gaps that a CI security step needs. N
 - **License:** Apache-2.0.
 - **Maintenance:** maintained by Anthropic, with few changes.
 - **Overlap:** `/design` drafts mockups and `/dataviz` covers charts. unslop works on screens that already exist.
-- **Independent tests:** none found for this version. [The Design Project](https://designproject.io/blog/claude-skills-for-designers/) (18 December 2026, one task, judged by its author) found the result clearer but larger. It warns that the skill clashed with an existing design system.
+- **Independent tests:** a little better than no skill for almost the same cost in [two small tests](#what-the-tests-say-about-design-skills), but one of its pages was too wide on a phone. [The Design Project](https://designproject.io/blog/claude-skills-for-designers/) (18 December 2026, one task, judged by its author) found the result clearer but larger. It warns that the skill clashed with an existing design system.
 - **Worth taking:** plan first and compare the plan with the request, name the default looks to avoid, and choose one memorable element.
 - **Risks:** accessibility gets part of one sentence, without thresholds.
 - **Verdict:** EXTERNAL. The first option for new screens. Anthropic maintains it and it costs little, so a copy would only be an older version. `interface` adds what it lacks: thresholds, and a path for projects that already have a design system.
@@ -584,6 +723,67 @@ Added during the review, to fill the three gaps that a CI security step needs. N
 - **Worth taking:** grade the screen first and leave it alone if it is fine, stop for approval, fix in a set order, and never invent testimonials or figures to fill a gap.
 - **Risks:** it has no rule for reduced motion, and one of its suggested greens on white has a contrast of 3.3, below the 4.5 that text needs. Several rules are a matter of taste.
 - **Verdict:** EXTERNAL. Offered when a screen already exists and looks generic, never together with frontend-design, and always followed by a contrast check. `interface` takes one idea, with credit: grade the screen first, and leave it alone if it is fine.
+
+### impeccable, by Paul Bakaus
+
+- **Source:** [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · commit `98b3a9d` (29 December 2026), version 4.13.22
+- **What it does:** one skill with 24 commands to plan, build, review and polish an interface. It includes a checker with fixed rules that finds signs of a generated page and quality problems without using a model.
+- **Install:** as a plugin from its own marketplace, which can be fixed to a commit. It does not need Node.
+- **Hooks and permissions:** three hooks: when the session starts, after each edit and when Claude finishes. They run the checker, a program that the plugin downloads from its GitHub releases the first time and compares with a checksum. A new design asks once about sharing anonymous usage data and then downloads visual directions from impeccable.style. It also looks for updates every day. `IMPECCABLE_OFFLINE=1` turns off those requests, but the launcher does not check it before the first download.
+- **Fixed context cost:** 360 tokens, plus about 2,600 when used and the guide of each command.
+- **License:** Apache-2.0, including the checker.
+- **Maintenance:** very active, with 82 contributors and several versions a week.
+- **Overlap:** frontend-design for new screens and unslop for existing ones.
+- **Independent tests:** the best result of the skills on this list in [two small tests](#what-the-tests-say-about-design-skills), at a high cost.
+- **Worth taking:** nothing to copy. The kit links to it.
+- **Risks:** Claude Code does not ask before running a plugin's hooks, so the first edit can start the download. In one test, a page cost five times more than with frontend-design.
+- **Verdict:** EXTERNAL. For public pages where the design matters and the developer accepts its cost and its hooks. Its `critique` and `polish` commands also work on screens that already exist.
+
+### taste-skill, by Leonxlnx
+
+- **Source:** [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) · commit `033b4aa` (26 December 2026), version 2.6.0
+- **What it does:** designs landing pages, portfolios and dashboards. It picks a layout and a typeface from its own library, writes the text and checks the page in a local browser.
+- **Install:** as a plugin from its own marketplace, which can be fixed to a commit. The plugin is the whole repository, about 126 MB. It needs Node 22 and Chrome or Edge.
+- **Hooks and permissions:** once the skill is used, it adds a check at the end of every reply for the rest of the session. It only acts in projects that use its older kit. Its security page says that it sends no usage data. Some scripts download fonts from Google and photos from Wikimedia Commons.
+- **Fixed context cost:** 200 tokens, plus about 1,700 when used.
+- **License:** MIT.
+- **Maintenance:** active, with 36 contributors.
+- **Overlap:** impeccable and frontend-design.
+- **Independent tests:** the slowest and most expensive in [both tests](#what-the-tests-say-about-design-skills). It came second in one and level with no skill in the other. Both used versions before 2.6.
+- **Worth taking:** look at the page in a browser before calling it done.
+- **Risks:** cost and time. In one test it chose capital letters and colors that did not fit the brand.
+- **Verdict:** EXTERNAL. An alternative to impeccable for landing pages and portfolios. The kit lists it and does not offer it first.
+
+### ui-ux-pro-max
+
+- **Source:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) · commit `c5bf3c9` (29 December 2026), version 2.15.0
+- **What it does:** a local database that Claude searches with a script: styles, palettes, font pairs, chart types and rules for 23 frameworks. Every framework rule has the date it was checked, and most link to the official documentation.
+- **Install:** as a plugin with seven skills, or only the main skill, which needs Python and nothing else.
+- **Hooks and permissions:** none. The main skill works without a connection. The `design` skill creates logos and icons with paid services, using your key.
+- **Fixed context cost:** 1,070 tokens for the plugin, or 200 for the main skill alone, plus about 7,000 when used.
+- **License:** MIT.
+- **Maintenance:** active, with 161 contributors. The last version is from August.
+- **Overlap:** frontend-design for the look of a page, and `/dataviz` for charts.
+- **Independent tests:** no better than using no skill in [both tests](#what-the-tests-say-about-design-skills).
+- **Worth taking:** its rules for desktop apps, such as WPF, WinUI, Avalonia, JavaFX and PySide, which no other resource on this list covers.
+- **Risks:** the full plugin adds twice as much to every session as the 500 tokens that this kit allows itself.
+- **Verdict:** EXTERNAL. Only its main skill, for desktop apps and frameworks without their own resource. Not for choosing how a page looks.
+
+### What the tests say about design skills
+
+Two people compared these skills in November 2026. Both built one page per skill with Claude Opus 5.5 and scored the pages with their own criteria.
+
+| Skill | [The Tool Nerd](https://www.thetoolnerd.com/p/best-claude-skills-ui-ux-design): score, time and tokens | [Velox Themes](https://veloxthemes.com/blog/impeccable-vs-taste-skill): time, cost and result |
+|---|---|---|
+| No skill | 51 of 100 · 6 min · 128,000 | 6 min · $1.50 · the usual look |
+| frontend-design | 64 · 11 min · 149,000 | 7 min · $1.54 · the usual colors, too wide on a phone |
+| impeccable | 92 · 17 min · 242,000 | 26 min · $8.46 · first choice, nothing broken |
+| taste-skill | 52 · 17 min · 256,000 | 48 min · $9.80 · second choice |
+| ui-ux-pro-max | 56 · 9 min · 167,000 | 7 min · $2.09 · like no skill, too wide on a phone |
+
+- **Limits:** one page per skill, so small differences mean nothing. The first author says so about the three lowest scores. The second one sells page sections.
+- **What the kit takes from them:** frontend-design stays as the default because it is cheap. impeccable is the option when the design matters. Every page is checked at phone width before calling it done, because two of the five pages in the second test were too wide there.
+- **One at a time:** each skill brings its own taste, so the kit never loads two.
 
 ### awesome-design-md
 
@@ -829,6 +1029,51 @@ Added during the review: it was not in the original list.
 - **Risks:** its terminals run in a separate process, so agents without permission prompts can keep working after the app closes.
 - **Verdict:** EXTERNAL. Only to run agents from several vendors in one window, and after turning the permission prompts back on.
 
+### claude-cookbooks, by Anthropic
+
+- **Source:** [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) · commit `6456e20` (15 December 2026)
+- **What it does:** 102 notebooks with examples for building products with the Claude API: agents, tools, search, evaluation, cost and speed.
+- **Install:** nothing. They are read, or run with an API key, which is paid apart from a Claude plan.
+- **Hooks and permissions:** none.
+- **Fixed context cost:** none.
+- **License:** MIT.
+- **Maintenance:** official, with 88 contributors and new examples most months.
+- **Overlap:** the built-in `/claude-api` skill has the current reference. The examples show complete cases.
+- **Independent tests:** does not apply.
+- **Worth taking:** [one example](https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/managed_agents/CMA_plan_big_execute_small.ipynb) measures a large model that plans and small ones that read. It pays off when there is a lot of reading that nobody can skip. Each delegation has a fixed cost, so splitting the same work into more parts raised the bill.
+- **Risks:** the examples use the models and prices of their date, so they are checked against `/claude-api` before copying.
+- **Verdict:** EXTERNAL. For projects that build with the Claude API.
+
+### crewAI
+
+- **Source:** [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) · commit `7122963` (27 December 2026), version 1.15.56
+- **What it does:** a Python library to build products in which several AI agents share a job, each with a role, or in which the steps are fixed. It does not add anything to Claude Code itself.
+- **Install:** as a dependency of the project that uses it. There is also an [official plugin](https://github.com/crewAIInc/skills) that teaches Claude Code to use the library, with 15 skills (commit `bd887f3`, version 1.3.0, MIT).
+- **Hooks and permissions:** the plugin has no hooks and starts no servers. One of its skills points to an online documentation server, which you would add yourself. The library sends anonymous usage data unless `OTEL_SDK_DISABLED=true` is set.
+- **Fixed context cost:** none for the library. About 5,100 tokens for the plugin (estimate).
+- **License:** MIT.
+- **Maintenance:** very active, with 426 contributors and two or three releases a week. Two high-severity security notices were [published in November 2026](https://github.com/crewAIInc/crewAI/security/advisories), and the last fix is in version 1.15.44.
+- **Overlap:** the Claude API and the Claude Agent SDK, for products. Subagents, for work inside Claude Code.
+- **Independent tests:**
+  - [Thirteen frameworks with Claude Haiku 5.5](https://aimultiple.com/agentic-frameworks) (AIMultiple, October 2026, 100 runs per task): crewAI cost $1.74 per 1,000 runs, and twelve of the thirteen were between $1.41 and $1.88. Almost all the time went to waiting for the model.
+  - [Five frameworks with a small local model](https://dev.to/lukaszgrochal/i-benchmarked-5-ai-agent-frameworks-heres-what-actually-matters-3ela) (Lukasz Grochal, February 2026, version 1.9): similar quality, and about three times the tokens of LangGraph.
+- **Risks:** one more layer to learn and to keep up to date. Anthropic [suggests starting with the API](https://www.anthropic.com/research/building-effective-agents) and adding a framework only when it is needed.
+- **Verdict:** EXTERNAL. Listed for Python products that need several agents with different roles.
+
+### obsidian-skills, by Obsidian
+
+- **Source:** [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) · commit `43d0e1f` (14 December 2026), version 1.2.4
+- **What it does:** seven skills to write notes, tables and canvases in Obsidian's formats, control the app, sync a vault and turn a web page into clean Markdown.
+- **Install:** as a plugin from its own marketplace, which can be fixed to a commit. Some skills need a command that is installed apart: the one that controls the app needs Obsidian open, and the others need Node. Syncing needs a paid subscription.
+- **Hooks and permissions:** none.
+- **Fixed context cost:** about 790 tokens (estimate).
+- **License:** MIT.
+- **Maintenance:** by the company behind Obsidian, with 32 contributors.
+- **Overlap:** none for Obsidian. Claude Code can already read web pages.
+- **Independent tests:** none found.
+- **Risks:** it adds cost to every session, so it only makes sense in a project that uses Obsidian.
+- **Verdict:** EXTERNAL. For projects with their notes or documentation in Obsidian, and for developing Obsidian plugins.
+
 ### Reviewed and left out
 
 | Resource | What it adds | Why it is not included |
@@ -851,6 +1096,7 @@ Five resources that were not in the original list. We added them because a proto
 ## What we could not verify
 
 - **No resource was run.** Behavior comes from reading code and documentation, and fixed costs from the official command. Something may work differently in practice.
+- **Three fixed costs are estimates:** wondelai/skills, obsidian-skills and crewAI's plugin. The same calculation was at most 8 % off on four plugins that we did measure.
 - **Third-party tests were read, not repeated.** Many are small, use one project, or test a model or version that is no longer the current one.
 - **The Xcode plugin** only exists on a Mac with Xcode.
 - **ISO 27001 and ISO 27701** are paid documents. We used the public pages of ISO.
