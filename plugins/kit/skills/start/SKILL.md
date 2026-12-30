@@ -1,6 +1,6 @@
 ---
 name: start
-description: Plans, builds and checks development work with the protocols that fit it. Use before changing code: to add or change a feature, even a small one such as one endpoint or one field, to start an app or a project, to fix a bug, or to touch money, personal data, permissions or migrations. Also for preparing a repo for Claude Code or handing work to another session. Not for an obvious edit in one place (a text, a color, a typo), questions that only need an answer, or work that is not software.
+description: Plans, builds and checks development work with the protocols that fit it. Use before changing code: to add or change a feature, even a small one such as one endpoint or one field, to start an app or a project, to fix a bug or a slow or overloaded app, or to touch money, personal data, permissions or migrations. Also for a security review, a technical decision that is costly to undo, cutting token usage, organizing long or parallel work, preparing a repo for Claude Code, or handing work to another session. Not for an obvious edit in one place (a text, a color, a typo), questions that only need an answer, or work that is not software.
 allowed-tools: Read(~/.claude/plugins/cache/universal-ai-development-kit/**)
 argument-hint: "[what you want to build, fix or decide]"
 ---
@@ -20,12 +20,17 @@ Read [catalog.md](catalog.md) and the part of the project that the request touch
 | Trivial | An obvious change in one place | None. Ignore the rest of this file | One sentence: what you will change and where |
 | Small | One function or file, low risk | One at most | Say what you are going to do |
 | Medium | A new feature, or several files | Every one that applies | A short spec, and say what you are going to do |
-| Large | Several components, or any change to money, personal data, permissions or the shape of stored data | Every one that applies | A spec, and say what you are going to do. Then end your turn and wait for the developer's yes |
-| Decision | They are choosing, not building yet | None. Recommend one option and say what would change your mind | Nothing |
+| Large | Several components, an app that fails or slows down under load, or any change to money, personal data, permissions or the shape of stored data | Every one that applies | A spec, and say what you are going to do. Then end your turn and wait for the developer's yes |
+| Review | They want a diagnosis, not a change: security, token usage | The one for that topic | Say what you will look at. Change nothing until they choose from the report |
+| Decision | They are choosing, not building yet | None. Recommend one option and say what would change your mind. If any of the options would be costly to undo, the answer ends with a line that offers `council`, even when you are sure | Nothing |
 
 Pick every protocol that improves this result and none that does not apply, because irrelevant text makes the work worse. When a protocol is a folder, pick only the modules you need. If nothing in the catalog covers the need, say so and work without it. Read your picks before you write the spec or any code.
 
-As you open them, tell the developer in one short sentence what you chose: "Small task: flow (build), without debug or deliver." If you picked none, say that instead.
+The line that ends a decision, which only starts something if the developer says yes:
+
+> **Council:** before you decide, five independent opinions and an anonymous review. It costs six subagents and several minutes. Do you want it?
+
+As you open the protocols, tell the developer in one short sentence what you chose: "Small task: flow (build), without debug or deliver." If you picked none, say that instead.
 
 ## 2. Prepare the context
 
@@ -49,7 +54,7 @@ Keep each message this short. Between tool calls, a longer one reaches the devel
 In a large task, the message that presents the spec opens with these lines, and your turn ends there:
 
 > **Size:** large, because it changes stored data and who may edit it.
-> **Using:** flow (define, build). **Not using:** flow (deliver), because nothing leaves your computer yet.
+> **Using:** flow (define, build) and security (access). **Not using:** scalability, because there is no load problem.
 > **Plan:** with your yes, the migration and its test first, then the page. At the end, a subagent reviews the result.
 > **Decided:** old records stay as they are.
 
