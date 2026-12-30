@@ -1,0 +1,8 @@
+{
+  "name": "kit",
+  "displayName": "Universal AI Development Kit",
+  "version": "0.0.0",
+  "description": "A router that picks the right development protocols for a task, prepares the context and checks the result.",
+  "author": { "name": "davillar-ucm" },
+  "license": "MIT"
+}

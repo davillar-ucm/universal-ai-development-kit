@@ -1,0 +1,12 @@
+{
+  "name": "universal-ai-development-kit",
+  "owner": { "name": "davillar-ucm" },
+  "description": "Protocols, tips and tools for developers who use Claude Code.",
+  "plugins": [
+    {
+      "name": "kit",
+      "source": "./plugins/kit",
+      "description": "A router that picks the right development protocols for a task, prepares the context and checks the result."
+    }
+  ]
+}
