@@ -1,6 +1,6 @@
 ---
 name: start
-description: Plans, builds and checks development work with the protocols that fit it. Use before changing code: to add or change a feature, even a small one such as one endpoint or one field, to start an app or a project, to fix a bug or a slow or overloaded app, or to touch money, personal data, permissions or migrations. Also for a security review, a technical decision that is costly to undo, cutting token usage, organizing long or parallel work, preparing a repo for Claude Code, or handing work to another session. Not for an obvious edit in one place (a text, a color, a typo), questions that only need an answer, or work that is not software.
+description: Plans, builds and checks development work with the protocols that fit it. Use before changing code: to add or change a feature, even a small one such as one endpoint or one field, to start a web or phone app or a project, to design or redesign a screen, to fix a bug or a slow or overloaded app, or to touch money, personal data, permissions or migrations. Also for a security review, a site that search engines do not show, a technical decision that is costly to undo, choosing a development tool, cutting token usage, organizing long or parallel work, preparing a repo for Claude Code, or handing work to another session. Not for an obvious edit in one place (a text, a color, a typo), questions that only need an answer, or work that is not software.
 allowed-tools: Read(~/.claude/plugins/cache/universal-ai-development-kit/**)
 argument-hint: "[what you want to build, fix or decide]"
 ---
@@ -21,8 +21,8 @@ Read [catalog.md](catalog.md) and the part of the project that the request touch
 | Small | One function or file, low risk | One at most | Say what you are going to do |
 | Medium | A new feature, or several files | Every one that applies | A short spec, and say what you are going to do |
 | Large | Several components, an app that fails or slows down under load, or any change to money, personal data, permissions or the shape of stored data | Every one that applies | A spec, and say what you are going to do. Then end your turn and wait for the developer's yes |
-| Review | They want a diagnosis, not a change: security, token usage | The one for that topic | Say what you will look at. Change nothing until they choose from the report |
-| Decision | They are choosing, not building yet | None. Recommend one option and say what would change your mind. If any of the options would be costly to undo, the answer ends with a line that offers `council`, even when you are sure | Nothing |
+| Review | They want a diagnosis, not a change: security, search engines, token usage | The one for that topic | Say what you will look at. Change nothing until they choose from the report |
+| Decision | They are choosing, not building yet | None, or `tools` if they are choosing a tool. Recommend one option and say what would change your mind. If any of the options would be costly to undo, the answer ends with a line that offers `council`, even when you are sure | Nothing |
 
 Pick every protocol that improves this result and none that does not apply, because irrelevant text makes the work worse. When a protocol is a folder, pick only the modules you need. If nothing in the catalog covers the need, say so and work without it. Read your picks before you write the spec or any code.
 
@@ -47,7 +47,7 @@ The spec goes in `docs/specs/` or wherever the project keeps them: decisions tha
 
 ## 3. Say what you are going to do
 
-Right before the first change, whatever the size, tell the developer in one short sentence what you will change, and in another the choices you made for them: "I will add `GET /invoices` in `api.py`, test first. Same access as `/orders`, amounts in cents." If you have not said the size and the protocols yet, say them first, as a message of its own. Then make the change without waiting for an answer.
+Right before the first change, whatever the size, tell the developer in one short sentence what you will change, and in another the choices you made for them: "I will add `GET /invoices` in `api.py`, test first. Same access as `/orders`, amounts in cents." If you have not said the size and the protocols yet, say them first, as a message of its own. Then make the change without waiting for an answer, unless a protocol you chose asks for a yes first, as `interface` does before a new look.
 
 Keep each message this short. Between tool calls, a longer one reaches the developer cut down to a summary.
 

@@ -41,6 +41,30 @@ Paths are relative to this file. Read only what the task needs.
 - **Requires:** nothing. k6 is optional.
 - **Path:** `protocols/scalability.md`
 
+## interface
+
+- **For:** a screen that looks and works well, on a phone and on a computer, without losing what it already did.
+- **Use it if:** there is a new screen or page, or an existing one looks improvised or is hard to use.
+- **Skip it if:** the change is a text or a color, there is no screen, or it is a native phone app.
+- **Requires:** nothing. A browser to look at the result, if there is one. It names optional plugins.
+- **Path:** `protocols/interface.md`. It agrees on the look with the developer before building.
+
+## mobile
+
+- **For:** an app that is installed on a phone or a tablet.
+- **Use it if:** they want a new app, or the project already is one: Expo, React Native, Flutter, Kotlin, Swift.
+- **Skip it if:** it is a website that must look right on a phone. That is `interface`.
+- **Requires:** the tools of the platform. The protocol starts by looking for them.
+- **Path:** `protocols/mobile.md`. A new app also needs `flow` (define) and, if it has a new repository, `prepare-repo`.
+
+## seo
+
+- **For:** public pages that search engines can find, read and show.
+- **Use it if:** a site does not appear or has lost visits, a public site is about to be published, or its addresses are going to change.
+- **Skip it if:** everything is behind a sign-in, or it is a phone app.
+- **Requires:** nothing. The public address and Search Console help a lot.
+- **Path:** `protocols/seo.md`
+
 ## orchestration
 
 - **For:** deciding between one agent and several, which model and effort, and how to keep a long task on course.
@@ -56,6 +80,14 @@ Paths are relative to this file. Read only what the task needs.
 - **Skip it if:** the cost is that of a product that calls a model.
 - **Requires:** nothing.
 - **Path:** `protocols/tokens.md`
+
+## tools
+
+- **For:** choosing a tool from outside the project, or seeing that none is needed.
+- **Use it if:** they ask which tool to use or whether to install one, or the task needs several agents at once, a web page that has to be read or driven, a program without an API, one single skill, or a product that calls a model.
+- **Skip it if:** the tools of the project already do it.
+- **Requires:** nothing.
+- **Path:** `protocols/tools.md`. Read only the section of the need.
 
 ## council
 
