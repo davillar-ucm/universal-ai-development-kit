@@ -1,8 +1,11 @@
 {
   "name": "kit",
   "displayName": "Universal AI Development Kit",
-  "version": "0.0.0",
-  "description": "A router that picks the right development protocols for a task, prepares the context and checks the result.",
+  "version": "0.1.0",
+  "description": "A catalog of development tools and protocols. It opens only the part that each task needs.",
   "author": { "name": "davillar-ucm" },
-  "license": "MIT"
+  "homepage": "https://github.com/davillar-ucm/universal-ai-development-kit#readme",
+  "repository": "https://github.com/davillar-ucm/universal-ai-development-kit",
+  "license": "MIT",
+  "icon": "./logo.png"
 }

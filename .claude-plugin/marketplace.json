@@ -6,7 +6,7 @@
     {
       "name": "kit",
       "source": "./plugins/kit",
-      "description": "A router that picks the right development protocols for a task, prepares the context and checks the result."
+      "description": "A catalog of development tools and protocols. It opens only the part that each task needs."
     }
   ]
 }
