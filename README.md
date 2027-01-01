@@ -80,7 +80,7 @@ Claude reads a protocol only when the task needs it.
 
 | Protocol | For |
 |---|---|
-| [`flow`](plugins/kit/skills/start/protocols/flow/) | Taking a change from the idea to delivery: define, build, debug, deliver |
+| [`flow`](plugins/kit/skills/start/protocols/flow/) | Taking a change from the idea to delivery: define, build, debug, deliver. Also, improving a project that already works |
 | [`security`](plugins/kit/skills/start/protocols/security/) | Building something sensitive without the usual holes, and reviewing what exists |
 | [`scalability`](plugins/kit/skills/start/protocols/scalability.md) | An app that slows down or fails with many users or much data |
 | [`interface`](plugins/kit/skills/start/protocols/interface.md) | A screen that looks and works well without losing what it already did |
@@ -99,16 +99,16 @@ We reviewed each of these at one commit: what it does, its hooks and permissions
 
 | For | Resources |
 |---|---|
-| A method | [superpowers](docs/research.md#superpowers), [agent-skills](docs/research.md#agent-skills), [Matt Pocock's skills](docs/research.md#matt-pococks-skills), [ECC](docs/research.md#ecc-everything-claude-code), [gstack](docs/research.md#gstack-by-garry-tan), [tstack](docs/research.md#tstack-by-theo-browne), [Ponytail](docs/research.md#ponytail), [andrej-karpathy-skills](docs/research.md#andrej-karpathy-skills-by-multica-ai) |
+| A method | [superpowers](docs/research.md#superpowers), [agent-skills](docs/research.md#agent-skills), [Matt Pocock's skills](docs/research.md#matt-pococks-skills), [ECC](docs/research.md#ecc-everything-claude-code), [gstack](docs/research.md#gstack-by-garry-tan), [tstack](docs/research.md#tstack-by-theo-browne), [prompts by Theo Browne](docs/research.md#prompts-for-spare-capacity-by-theo-browne), [100x Engineer](docs/research.md#100x-engineer), [Ponytail](docs/research.md#ponytail), [andrej-karpathy-skills](docs/research.md#andrej-karpathy-skills-by-multica-ai) |
 | Long tasks | [ICM Architect](docs/research.md#icm-architect), [autoresearch](docs/research.md#autoresearch-by-andrej-karpathy) |
 | Preparing a repository | [Julio Casal's post](docs/research.md#a-repo-claude-code-can-build-and-verify-by-julio-casal), [claude-code-setup](docs/research.md#claude-code-setup), [code intelligence plugins](docs/research.md#code-intelligence-plugins) |
 | Decisions | [llm-council](docs/research.md#llm-council-by-andrej-karpathy), [council skill](docs/research.md#council-skill-by-ole-lehmann) |
-| Security | [OWASP standards](docs/research.md#security-standards-in-force), [security-guidance](docs/research.md#security-guidance), [claude-security](docs/research.md#claude-security), [OSV-Scanner, Betterleaks and Semgrep](docs/research.md#checks-for-ci), [SkillSpector](docs/research.md#skillspector-by-nvidia) |
+| Security | [OWASP standards](docs/research.md#security-standards-in-force), [security-guidance](docs/research.md#security-guidance), [claude-security](docs/research.md#claude-security), [security-audit-skill](docs/research.md#security-audit-skill-by-cloudflare), [Shannon](docs/research.md#shannon), [OSV-Scanner, Betterleaks and Semgrep](docs/research.md#checks-for-ci), [Trivy](docs/research.md#trivy), [TruffleHog](docs/research.md#trufflehog), [SkillSpector](docs/research.md#skillspector-by-nvidia) |
 | Scalability | [k6](docs/research.md#load-testing-tools), [wondelai/skills](docs/research.md#wondelaiskills) |
 | Web design | [frontend-design](docs/research.md#frontend-design), [unslop](docs/research.md#unslop), [impeccable](docs/research.md#impeccable-by-paul-bakaus), [taste-skill](docs/research.md#taste-skill-by-leonxlnx), [ui-ux-pro-max](docs/research.md#ui-ux-pro-max), [awesome-design-md](docs/research.md#awesome-design-md), [transitions.dev](docs/research.md#transitionsdev) |
 | Mobile | [Expo](docs/research.md#expo-plugin), [Android skills](docs/research.md#android-skills-by-google), [Sleek](docs/research.md#sleek) |
 | SEO | [Google Search documentation](docs/research.md#google-search-documentation), [OpenSEO](docs/research.md#openseo) |
-| Other tools | [Playwright](docs/research.md#playwright), [skills, by Vercel](docs/research.md#skills-by-vercel), [Obscura](docs/research.md#obscura), [CLI-Anything](docs/research.md#cli-anything), [Understand Anything](docs/research.md#understand-anything), [Orca](docs/research.md#orca), [claude-cookbooks](docs/research.md#claude-cookbooks-by-anthropic), [crewAI](docs/research.md#crewai), [obsidian-skills](docs/research.md#obsidian-skills-by-obsidian) |
+| Other tools | [Playwright](docs/research.md#playwright), [skills, by Vercel](docs/research.md#skills-by-vercel), [Obscura](docs/research.md#obscura), [CLI-Anything](docs/research.md#cli-anything), [bridge-anything](docs/research.md#bridge-anything), [Understand Anything](docs/research.md#understand-anything), [Orca](docs/research.md#orca), [claude-cookbooks](docs/research.md#claude-cookbooks-by-anthropic), [crewAI](docs/research.md#crewai), [obsidian-skills](docs/research.md#obsidian-skills-by-obsidian) |
 
 The [research](docs/research.md) also has the ones we left out, with the reason, and what we could not check.
 

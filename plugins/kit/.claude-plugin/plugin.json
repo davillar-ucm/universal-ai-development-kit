@@ -1,7 +1,7 @@
 {
   "name": "kit",
   "displayName": "Universal AI Development Kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A catalog of development tools and protocols. It opens only the part that each task needs.",
   "author": { "name": "davillar-ucm" },
   "homepage": "https://github.com/davillar-ucm/universal-ai-development-kit#readme",
