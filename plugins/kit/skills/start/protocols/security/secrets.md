@@ -13,6 +13,8 @@ Never print a secret's value: not in the chat, a report, a test or a commit. Nam
 
 The output of a secret scanner contains the secrets. Keep it out of the repository and of the report.
 
+With many results, [TruffleHog](https://github.com/trufflesecurity/trufflehog) says which ones still work: `trufflehog git file://. --results=verified --no-update`. To find out, it signs in to each provider with the secret, so ask first. Use it to decide the order, not to rule anything out: it does not recognize the secrets of your own services.
+
 **If one has leaked,** the order matters:
 
 1. The developer revokes it at the provider and creates another one. This is the fix: copies and clones of the old history still exist.
@@ -29,4 +31,4 @@ The output of a secret scanner contains the secrets. Keep it out of the reposito
 | Encryption written in the project | An authenticated mode such as GCM, a new nonce for each message, and one single error for any failure to decrypt | Change one byte of the encrypted text: it is refused, with the same message as any other failure | [Cryptographic storage](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html), `v5.0.0-11.3.3` |
 
 ---
-Our own wording. [Betterleaks](https://github.com/betterleaks/betterleaks) is MIT. Reviewed on 2026-12-30.
+Our own wording. [Betterleaks](https://github.com/betterleaks/betterleaks) is MIT and TruffleHog AGPL-3.0. Reviewed on 2026-12-30.

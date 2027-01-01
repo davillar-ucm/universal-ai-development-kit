@@ -64,9 +64,13 @@ One per moment. They overlap, so adding them all costs more and finds little mor
 | While Claude writes | `security-guidance`, with `ENABLE_CODE_SECURITY_REVIEW=0` to keep its fixed patterns and leave out the reviews that use a model | Logic, permissions, dependencies |
 | Before merging something sensitive | `/security-review`. It needs a remote; if it fails with `ambiguous argument`, run `git remote set-head origin <branch>` | Older code, dependencies |
 | Before publishing, with real users or sensitive data | `claude-security`, at low effort. Say first that it starts many agents and can take hours. It needs Python. Do not use its GitHub Action on a public repository: it can reveal a flaw before it is fixed | How the application behaves while running |
+| The same project again, after many changes | [security-audit-skill](https://github.com/cloudflare/security-audit-skill), by Cloudflare, in its unit review mode, which runs none of the project's code. It keeps the previous result and reads only the files that changed. Say first how many agents it plans and the cost | One pass finds about half of what several find. How the application behaves while running |
+| As an attack on a running copy, for a project with accounts or money | [Shannon](https://github.com/KeygraphHQ/shannon), only if the developer wants the running application attacked. It creates users and changes data: never in production. It needs Docker, WSL2 on Windows, and the approval of the model's provider for security work. Say the cost first | Dependencies, settings, business rules, and anything it does not manage to exploit |
 | On every push | The CI checks in `operations.md` | Business logic |
 
 The two plugins are in the official marketplace: `claude plugin install <name>@claude-plugins-official --scope local`. Turn `claude-security` off after using it, because it adds a fixed cost to every session.
+
+For the one by Cloudflare: `npx skills add cloudflare/security-audit-skill@ff8913ca900023b4b50b7d0db54fb9c321d7d29f --skill security-audit -a claude-code`
 
 ---
 Names of the risks from [OWASP Top 10:2025](https://top10.owasp.org/2025/) and ids from [ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0), both CC BY-SA: cited, not copied. Tools: [security-guidance](https://code.claude.com/docs/en/security-guidance), [claude-security](https://code.claude.com/docs/en/claude-security). Reviewed on 2026-12-30.

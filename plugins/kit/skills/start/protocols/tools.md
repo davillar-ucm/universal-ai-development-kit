@@ -45,6 +45,8 @@ Stop at the first one that works:
 3. its file format, on a copy
 4. the screen, with computer use, which is the slowest and the easiest to break
 
+If nobody has documented how the program keeps its data, find out on a copy: do one action in the program, compare its files or its database before and after, and write down what each difference proves. What you have not seen stays marked as unknown. Read with an account that cannot write. To write, use a path that the program itself uses, never its tables. First check that its license allows it, and do not get around a protection or use a password found inside the program.
+
 By default, write a script for this one use. [CLI-Anything](https://github.com/HKUDS/CLI-Anything) builds a complete command line. It is worth it only if the same operations will be repeated often and the program's source code is available. Use only the commit below, not a newer one, and not its `cli-hub`, which installs from an online list without asking.
 
 `claude plugin marketplace add HKUDS/CLI-Anything#34f519533bc175d2fe287ab8316b0dd99bb9cc43 --scope local`, then `claude plugin install cli-anything@cli-anything --scope local`
@@ -89,4 +91,4 @@ Try the tool on one small, real case before the developer depends on it. Say wha
 - Two tools for the same need.
 
 ---
-Sources: Claude Code on [parallel work](https://code.claude.com/docs/en/agents), [background sessions](https://code.claude.com/docs/en/agent-view) and [worktrees](https://code.claude.com/docs/en/worktrees). The licenses, the independent tests and the risks of each tool are in the [research](https://github.com/davillar-ucm/universal-ai-development-kit/blob/main/docs/research.md#tools). Reviewed on 2026-12-30.
+Sources: Claude Code on [parallel work](https://code.claude.com/docs/en/agents), [background sessions](https://code.claude.com/docs/en/agent-view) and [worktrees](https://code.claude.com/docs/en/worktrees). Comparing before and after one action, and marking what is unknown, are adapted from [bridge-anything](https://github.com/duozokker/bridge-anything) (MIT). The licenses, the independent tests and the risks of each tool are in the [research](https://github.com/davillar-ucm/universal-ai-development-kit/blob/main/docs/research.md#tools). Reviewed on 2026-12-30.

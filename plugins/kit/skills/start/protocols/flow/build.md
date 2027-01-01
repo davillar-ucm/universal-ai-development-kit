@@ -12,6 +12,8 @@ If the code you are about to change has no tests, first write one that records w
 
 New logic that can fail gets a test that would catch the failure. Prove it once: see it fail for the reason you expect, not for a typo or a missing import. If the code came first, break the code for a moment and see the test fail.
 
+For something with states, such as an order, a booking or a subscription, try every action in every state, also the ones that must be refused, and amounts that are zero, negative or not whole.
+
 ## While you build
 
 Problems you find outside the task go on a list for the final report. Do not fix them on the way.
@@ -47,7 +49,7 @@ Check each finding against the callers, the guards and the tests before you acce
 Start with the result and the decisions you took alone. Then what changed, the evidence, what you left out, what you saw and did not touch, and what you could not check.
 
 ---
-Ideas adapted from [superpowers](https://github.com/obra/superpowers) and [agent-skills](https://github.com/addyosmani/agent-skills), both MIT. The test before touching old code comes from Michael Feathers. Reviewed on 2026-12-29.
+Ideas adapted from [superpowers](https://github.com/obra/superpowers) and [agent-skills](https://github.com/addyosmani/agent-skills), both MIT. The test before touching old code comes from Michael Feathers. Trying every action in every state comes from [100x Engineer](https://github.com/DeadInternetStudios/100x-engineer-skill) (MIT) and from the [test by Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/). Reviewed on 2026-12-29.
 
 Optional, only if the developer wants more than these notes:
 

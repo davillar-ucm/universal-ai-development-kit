@@ -13,6 +13,7 @@ Paths are relative to this file. Read only what the task needs.
 | `define.md` | An open decision would change the result: what the developer wants, how something external behaves, which design works, or how to split the work | The request already says what counts as done |
 | `build.md` | You are going to write or change code in a medium or large task | The task is trivial or small, or it is only a diagnosis |
 | `debug.md` | Something fails and a first look does not show why | The cause is already clear, or nobody has seen a failure |
+| `improve.md` | They ask to clean up, speed up or find what to improve in a project that works | Something fails, or it only slows down with many users |
 | `deliver.md` | The work goes to a branch, a pull request or production | It stays on the developer's computer for now |
 
 ## security

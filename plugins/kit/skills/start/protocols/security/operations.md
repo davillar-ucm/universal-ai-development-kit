@@ -39,9 +39,11 @@ On GitHub, Dependabot and secret scanning may already cover the first two: look 
 
 | Only if | Check | Source |
 |---|---|---|
+| A container image | Known vulnerabilities in its base and its packages: `osv-scanner scan image <name>:<tag>` | [OSV-Scanner](https://google.github.io/osv-scanner/usage/scan-image) |
+| Infrastructure files: Terraform, CloudFormation, Kubernetes, Helm, a Dockerfile | Public storage, open ports and containers that run as administrator: `trivy config --disable-telemetry --skip-version-check .` In CI, fix it to a full commit: its version tags have already been replaced with malware once | [Trivy](https://github.com/aquasecurity/trivy) |
 | Its own HTTP/2 server or proxy | The installed version fixes CVE-2023-44487 and CVE-2025-8671. On managed hosting, the provider does it | [CISA](https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487), [CERT/CC](https://kb.cert.org/vuls/id/767506) |
 | A proxy in front of its own server | HTTP/2 from end to end, or a proxy that refuses ambiguous requests | [PortSwigger](https://portswigger.net/web-security/request-smuggling), `v5.0.0-4.2.1` |
 | A CDN or a shared cache | Private pages send `Cache-Control: private, no-store`. A header that changes the page is part of the cache key or is ignored. Test: open a private page as A, and ask for the same address without a session | [PortSwigger](https://portswigger.net/web-security/web-cache-poisoning), `v5.0.0-14.2.2` |
 
 ---
-Our own wording. OSV-Scanner is Apache-2.0, Betterleaks MIT and Semgrep CE LGPL-2.1, with separate terms for its rules. Reviewed on 2026-12-30.
+Our own wording. OSV-Scanner is Apache-2.0, Betterleaks MIT and Semgrep CE LGPL-2.1, with separate terms for its rules. Trivy is Apache-2.0. Reviewed on 2026-12-30.
