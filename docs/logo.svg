@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="A bold black K drawn as an open book: the spine, two covers and pages in five colors">
+  <defs>
+    <linearGradient id="p0" gradientUnits="userSpaceOnUse" x1="246" y1="0" x2="410" y2="0"><stop stop-color="#0A7D48"/><stop offset="1" stop-color="#3DDC8A"/></linearGradient>
+    <linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="246" y1="0" x2="410" y2="0"><stop stop-color="#EE8A00"/><stop offset="1" stop-color="#FFD84A"/></linearGradient>
+    <linearGradient id="p2" gradientUnits="userSpaceOnUse" x1="246" y1="0" x2="410" y2="0"><stop stop-color="#4A37D6"/><stop offset="1" stop-color="#A99BFF"/></linearGradient>
+    <linearGradient id="p3" gradientUnits="userSpaceOnUse" x1="246" y1="0" x2="410" y2="0"><stop stop-color="#B81D2E"/><stop offset="1" stop-color="#FF7468"/></linearGradient>
+    <linearGradient id="p4" gradientUnits="userSpaceOnUse" x1="246" y1="0" x2="410" y2="0"><stop stop-color="#1450C8"/><stop offset="1" stop-color="#55B0FF"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#fff"/>
+  <path d="M263.4 222.3L410 59.5V124.6Z" fill="url(#p0)"/>
+  <path d="M243.5 246.4L410 135.4V209.4Z" fill="url(#p1)"/>
+  <path d="M241.7 256.0L410 218.6V293.4Z" fill="url(#p2)"/>
+  <path d="M243.5 265.6L410 302.6V376.6Z" fill="url(#p3)"/>
+  <path d="M263.4 289.7L410 387.4V452.5Z" fill="url(#p4)"/>
+  <path d="M102 46H164V466H102ZM181 222.7L340 46H410L221 256L410 466H340L181 289.3Z" fill="#0B0C0E"/>
+</svg>
