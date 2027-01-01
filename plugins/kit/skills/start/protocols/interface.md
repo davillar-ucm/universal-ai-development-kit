@@ -39,7 +39,7 @@ In that same message, offer one tool if it fits, so that they answer once:
 | A screen that exists and looks generic | [unslop](https://github.com/heydamir/unslop). Check its colors afterwards: one of its greens has too little contrast for text |
 | A public page where the design decides, and they accept a cost several times higher | [impeccable](https://github.com/pbakaus/impeccable). Its `critique` and `polish` also work on a page that exists. Say first that it installs three hooks and downloads a program the first time |
 | A desktop app: WPF, WinUI, Avalonia, JavaFX, PySide | The main skill of [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), which needs Python |
-| Mockups to choose from before any code | `/design`, built in |
+| Mockups to choose from before any code | `/design`, built in. It needs a paid plan and leaves the mockups on a private page of claude.ai. Without it, one HTML file with the proposals |
 | Charts | `/dataviz`, built in |
 
 One design plugin at a time: they contradict each other. Without any of them, this protocol is enough. The commands are at the end.
@@ -85,8 +85,8 @@ Two rounds of corrections at most. Then show the screenshots: the developer has 
 
 Each one installs the version that was reviewed, for this project only:
 
-- **unslop:** `claude plugin marketplace add heydamir/unslop#86c7e48a902b3ebab404a79489efdf16ae068773`, then `claude plugin install unslop@heydamir --scope local`
-- **impeccable:** `claude plugin marketplace add pbakaus/impeccable#98b3a9d307d5e2477bac5fba66b557c8728bf3ad`, then `claude plugin install impeccable@impeccable --scope local`
+- **unslop:** `claude plugin marketplace add heydamir/unslop#86c7e48a902b3ebab404a79489efdf16ae068773 --scope local`, then `claude plugin install unslop@heydamir --scope local`
+- **impeccable:** `claude plugin marketplace add pbakaus/impeccable#98b3a9d307d5e2477bac5fba66b557c8728bf3ad --scope local`, then `claude plugin install impeccable@impeccable --scope local`
 - **ui-ux-pro-max:** `npx skills add nextlevelbuilder/ui-ux-pro-max-skill@c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6 --skill ui-ux-pro-max -a claude-code`
 
 ---

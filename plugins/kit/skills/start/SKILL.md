@@ -18,11 +18,13 @@ Read [catalog.md](catalog.md) and the part of the project that the request touch
 | Size | How to recognize it | Protocols | Before the first edit |
 |---|---|---|---|
 | Trivial | An obvious change in one place | None. Ignore the rest of this file | One sentence: what you will change and where |
-| Small | One function or file, low risk | One at most | Say what you are going to do |
+| Small | One function or file, low risk. Also a bug with a clear cause that is fixed in one place and brings back what was intended, even if it touches money or permissions | None, unless `debug` or a module of `security` applies | Say what you are going to do |
 | Medium | A new feature, or several files | Every one that applies | A short spec, and say what you are going to do |
-| Large | Several components, an app that fails or slows down under load, or any change to money, personal data, permissions or the shape of stored data | Every one that applies | A spec, and say what you are going to do. Then end your turn and wait for the developer's yes |
+| Large | Several components, an app that fails or slows down under load, or a change to how money, personal data or permissions work, or to the shape of stored data | Every one that applies | A spec, and say what you are going to do. Then end your turn and wait for the developer's yes |
 | Review | They want a diagnosis, not a change: security, search engines, token usage | The one for that topic | Say what you will look at. Change nothing until they choose from the report |
 | Decision | They are choosing, not building yet | None, or `tools` if they are choosing a tool. Recommend one option and say what would change your mind. If any of the options would be costly to undo, the answer ends with a line that offers `council`, even when you are sure | Nothing |
+
+When they ask for a fix and it is small, fix it. Data that the bug already saved wrong is a separate decision: say how to recognize it, and ask.
 
 Pick every protocol that improves this result and none that does not apply, because irrelevant text makes the work worse. When a protocol is a folder, pick only the modules you need. If nothing in the catalog covers the need, say so and work without it. Read your picks before you write the spec or any code.
 
@@ -30,7 +32,7 @@ The line that ends a decision, which only starts something if the developer says
 
 > **Council:** before you decide, five independent opinions and an anonymous review. It costs six subagents and several minutes. Do you want it?
 
-As you open the protocols, tell the developer in one short sentence what you chose: "Small task: flow (build), without debug or deliver." If you picked none, say that instead.
+As you open the protocols, tell the developer in one short sentence what you chose: "Medium task: flow (build) and security (inputs), without interface." If you picked none, say that instead.
 
 ## 2. Prepare the context
 
@@ -68,6 +70,7 @@ Check the finished work once against the spec, by running it. Report the command
 
 ## During the whole session
 
+- **One start serves the whole session.** When a new request arrives, size it again with the table in step 1, and read only the protocols that it needs and you have not read yet. Do not open this file or the catalog again. Keep to what you have already decided with the developer. If a request collides with one of those decisions, say so before you change anything and ask which one wins.
 - **After compaction** this file comes back but the protocols do not. Read again the ones named in the spec before you continue.
 - **Native features first.** When Claude Code already does a step, use it and add only what is missing.
 - **External tools** are not installed, enabled or run without the developer's yes. Say what the tool does, what it installs or sends out and what it costs, and give a command that affects only this project.

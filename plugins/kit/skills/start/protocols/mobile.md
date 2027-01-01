@@ -55,7 +55,7 @@ Building in the cloud, starting a remote simulator and sending to a store cost m
 
 The same `DESIGN.md` as in `interface.md`, step 2, plus how people move between screens. Each platform keeps its habits: the back gesture on Android, the tab bar on iOS.
 
-For mockups, `/design`. [Sleek](https://github.com/sleekdotdesign/agent-skills) also draws screens, but it needs an account, continued use is paid, and the description leaves the computer. Offer it only if they ask for more than `/design` gives.
+For mockups, `/design`, with the same conditions as in `interface.md`. [Sleek](https://github.com/sleekdotdesign/agent-skills) also draws screens, but it needs an account, continued use is paid, and the description leaves the computer. Offer it only if they ask for more than `/design` gives.
 
 ## 5. The first slice
 

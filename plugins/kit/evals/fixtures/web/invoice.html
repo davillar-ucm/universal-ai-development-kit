@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>New invoice</title>
+<link rel="stylesheet" href="styles.css">
+<h1>New invoice</h1>
+<form id="invoice">
+  <label>Customer <input name="customer" required></label>
+  <label>Amount in euros <input name="amount" inputmode="decimal" required></label>
+  <button>Save</button>
+</form>
+<p id="message" role="status"></p>
+<script type="module">
+import { saveForm } from "./components/save-form.js";
+saveForm(document.querySelector("#invoice"), "/invoices", document.querySelector("#message"));
+</script>
+</html>

@@ -42,7 +42,7 @@ The verdict is one of these four:
 
 ## Review the cards
 
-Run `python .claude/skills/evaluate-resource/scripts/check_cards.py`, followed by the name of a card if you were given one. It takes about a minute. It lists the projects that have moved, the changed licenses, the broken links, the commits that no card reviewed and the texts older than 90 days. A link that could not be checked is not a broken one: open it before you say so.
+Run `python .claude/skills/evaluate-resource/scripts/check_cards.py`, followed by the name of a card if you were given one. It takes a few seconds. It lists the projects that have moved, the changed licenses, the broken links, the commits that no card reviewed and the texts older than 90 days. A link that could not be checked is not a broken one: open it before you say so.
 
 Then look at what a script cannot see. With one card, only at the first row:
 

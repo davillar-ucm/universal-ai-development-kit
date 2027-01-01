@@ -25,7 +25,7 @@ Write the starting number down, with its date.
 | If the largest is | Do this |
 |---|---|
 | Long conversations | `/clear` between unrelated tasks. It costs nothing, while `/compact` reads the whole conversation again. A one-line question in a session open all day pays for all of it |
-| Coming back after a break | The cache has expired and everything is read again. If the task is over, start with `/clear`. If it is not, a `handoff` in a clean session can be cheaper |
+| Coming back after a break | The cache has expired and everything is read again. If the task is over, start with `/clear` |
 | Changes of model halfway | Each model has its own cache, so the next message reads everything again. Choose at the start of the task |
 | Plugins and skills | Turn off what `/skill-doctor` shows as unused, or leave it on only in the project that needs it: `claude plugin disable <name> --scope local` |
 | MCP servers | Turn off the ones not in use, in `/mcp`. Their tools load on demand, so an idle one costs little. If a command-line tool does the same, it is slightly lighter |

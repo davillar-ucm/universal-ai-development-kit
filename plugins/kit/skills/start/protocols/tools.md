@@ -47,7 +47,7 @@ Stop at the first one that works:
 
 By default, write a script for this one use. [CLI-Anything](https://github.com/HKUDS/CLI-Anything) builds a complete command line. It is worth it only if the same operations will be repeated often and the program's source code is available. Use only the commit below, not a newer one, and not its `cli-hub`, which installs from an online list without asking.
 
-`claude plugin marketplace add HKUDS/CLI-Anything#34f519533bc175d2fe287ab8316b0dd99bb9cc43`, then `claude plugin install cli-anything@cli-anything --scope local`
+`claude plugin marketplace add HKUDS/CLI-Anything#34f519533bc175d2fe287ab8316b0dd99bb9cc43 --scope local`, then `claude plugin install cli-anything@cli-anything --scope local`
 
 Whatever the way, open the result and look at its content. A command that ends well can leave an empty file.
 
@@ -56,7 +56,7 @@ Whatever the way, open the result and look at its content. A command that ends w
 - **Claude has to work in it:** plain search, and a code intelligence plugin if the language has types. See `prepare-repo.md`.
 - **A person has to learn it:** ask Claude for a tour of one real path, from the request to the database. If the project is large and they want a map to browse, [Understand Anything](https://github.com/KnowifyLab/Understand-Anything): it needs Node, and the first analysis spends a lot, so say it before starting.
 
-  `claude plugin marketplace add KnowifyLab/Understand-Anything#c52a8315e7e6df3c56cac6313a3d3dd9cbd7900a`, then `claude plugin install understand-anything@understand-anything --scope local`
+  `claude plugin marketplace add KnowifyLab/Understand-Anything#c52a8315e7e6df3c56cac6313a3d3dd9cbd7900a --scope local`, then `claude plugin install understand-anything@understand-anything --scope local`
 
 ## Adding a single skill
 
@@ -76,7 +76,7 @@ Without Node, copy the folder of the skill at that commit to `.claude/skills/`, 
 
 ## Notes or documentation in Obsidian
 
-The plugin by Obsidian itself, only in that project: `claude plugin marketplace add obsidianmd/obsidian-skills#43d0e1faa2c671b07264cfd5e2406d6f5745eba5`, then `claude plugin install obsidian@obsidian-skills --scope local`
+The plugin by Obsidian itself, only in that project: `claude plugin marketplace add obsidianmd/obsidian-skills#43d0e1faa2c671b07264cfd5e2406d6f5745eba5 --scope local`, then `claude plugin install obsidian@obsidian-skills --scope local`
 
 ## Check
 

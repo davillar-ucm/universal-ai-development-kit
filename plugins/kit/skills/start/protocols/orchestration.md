@@ -15,7 +15,7 @@ One agent, in this conversation, is the default. A subagent does not think bette
 
 Do it yourself when the task is small, when the parts share context or files, or when it needs back and forth with the developer.
 
-**For more than a handful of agents:** `/batch` for the same change across many files, and a [workflow](https://code.claude.com/docs/en/workflows) for an audit or a migration of a whole repository. Both show a plan first. For independent tasks that the developer wants to follow separately, sessions of their own with `claude agents`. Avoid agent teams: they are experimental, and each member pays for its own context.
+**For more than a handful of agents:** `/batch` for the same change across many files, and a [workflow](https://code.claude.com/docs/en/workflows) for an audit or a migration of a whole repository. Both show a plan first. On the Pro plan, workflows have to be turned on in `/config`. For independent tasks that the developer wants to follow separately, sessions of their own with `claude agents`. Avoid agent teams: they are experimental, and each member pays for its own context.
 
 ## 2. What a subagent needs
 
@@ -38,7 +38,9 @@ Then check what it brings before you use it: open the line or the link behind ea
 | A bounded change with a clear spec | `sonnet` | Medium, then high |
 | Everyday work, debugging, changes across files | `opus` | Medium |
 | Unfamiliar code, architecture, security, migrations, many edge cases | `opus` | High |
-| Directing many agents, or days of unattended work | `fable` | Medium, then high |
+| Directing many agents, or days of unattended work | `opus`. `fable` only if the developer says yes to it | Medium, then high |
+
+Ask before every use of `fable`, also for a subagent: on some plans it is paid apart from the plan, and `claude -p` charges it without asking.
 
 The names are aliases, so they follow each new version. The developer changes the session with `/model` and `/effort`. For a subagent, it goes in its `model` and `effort` fields.
 
@@ -50,7 +52,7 @@ The names are aliases, so they follow each new version. The developer changes th
 
 **A large model that plans and small ones that read** pays off only when there is a lot of reading that nobody can avoid. If the plan starts from something the large model remembers, check that too.
 
-**The built-in `Explore` subagent** uses the model of the session. If `/usage` shows that it weighs a lot, propose one of the project's own in `.claude/agents/Explore.md`, with `model: haiku`. It replaces the built-in one.
+**The built-in `Explore` subagent** uses the model of the session, or Opus if that is Fable and you sign in with a subscription. If `/usage` shows that it weighs a lot, propose one of the project's own in `.claude/agents/Explore.md`, with `model: haiku`. It replaces the built-in one.
 
 ## 4. Reviews
 

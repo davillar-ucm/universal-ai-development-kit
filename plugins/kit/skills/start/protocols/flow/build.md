@@ -1,22 +1,12 @@
 # Flow: build, check and review
 
-For any change that is not trivial. Login, permissions, payments and personal data need more care than the simplicity rule below: there, completeness wins.
+For medium and large changes.
 
 ## Before the first edit
 
 Find what the change reaches: callers, tests, settings, documentation, and data already stored in the old shape. A new column or field needs an answer for the records that exist today.
 
 If the code you are about to change has no tests, first write one that records what it does now, right or wrong.
-
-## The simplest complete change
-
-1. Cover everything the request asks for with as little new code as possible.
-2. Take the first option that fully works: code already in the project, the language or platform, a package already installed, new code.
-3. Add no options, layers or packages for needs that nobody has mentioned.
-4. Keep validation, error handling, permissions, accessibility and tests. Handle bad input even when the request does not mention it.
-5. If both a small and a large version make sense, ask. If nobody can answer, build the small one and say so first.
-
-Skip this rule when the developer asks for something complete or for several alternatives, or when Ponytail is active (`PONYTAIL MODE ACTIVE` in the context).
 
 ## Tests
 
@@ -48,6 +38,7 @@ A look by someone who has not seen the work. In a large change, propose it in th
 
 - **Against the request:** a new subagent that receives only the spec and the diff. It checks every requirement and case, reports gaps that affect the result, and skips style.
 - **Against bugs:** `/code-review`.
+- **Against extra code:** `/simplify`. It starts four agents and applies what it finds, so check again afterwards.
 
 Check each finding against the callers, the guards and the tests before you accept it. Report defects that were already there separately. A review with no findings is a valid result. Fix once and check the fixes. Two rounds at most.
 
@@ -56,7 +47,7 @@ Check each finding against the callers, the guards and the tests before you acce
 Start with the result and the decisions you took alone. Then what changed, the evidence, what you left out, what you saw and did not touch, and what you could not check.
 
 ---
-The simplicity rule adapts ideas from [Ponytail](https://github.com/DietrichGebert/ponytail). The rest, from [superpowers](https://github.com/obra/superpowers) and [agent-skills](https://github.com/addyosmani/agent-skills). All MIT. The test before touching old code comes from Michael Feathers. Reviewed on 2026-12-29.
+Ideas adapted from [superpowers](https://github.com/obra/superpowers) and [agent-skills](https://github.com/addyosmani/agent-skills), both MIT. The test before touching old code comes from Michael Feathers. Reviewed on 2026-12-29.
 
 Optional, only if the developer wants more than these notes:
 

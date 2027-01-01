@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Holiday request</title>
+<link rel="stylesheet" href="styles.css">
+<h1>Holiday request</h1>
+<form id="holiday">
+  <label>Employee <input name="employee" required></label>
+  <date-field name="start" label="First day" required></date-field>
+  <date-field name="end" label="Last day" required></date-field>
+  <button>Save</button>
+</form>
+<p id="message" role="status"></p>
+<script type="module">
+import "./components/date-field.js";
+import { saveForm } from "./components/save-form.js";
+saveForm(document.querySelector("#holiday"), "/holidays", document.querySelector("#message"));
+</script>
+</html>

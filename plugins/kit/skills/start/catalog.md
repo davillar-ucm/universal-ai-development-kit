@@ -11,7 +11,7 @@ Paths are relative to this file. Read only what the task needs.
 | Module | Use it if | Skip it if |
 |---|---|---|
 | `define.md` | An open decision would change the result: what the developer wants, how something external behaves, which design works, or how to split the work | The request already says what counts as done |
-| `build.md` | You are going to write or change code and the task is not trivial | The change is trivial, or it is only a diagnosis |
+| `build.md` | You are going to write or change code in a medium or large task | The task is trivial or small, or it is only a diagnosis |
 | `debug.md` | Something fails and a first look does not show why | The cause is already clear, or nobody has seen a failure |
 | `deliver.md` | The work goes to a branch, a pull request or production | It stays on the developer's computer for now |
 
@@ -112,7 +112,3 @@ Paths are relative to this file. Read only what the task needs.
 - **Skip it if:** the developer continues on this computer. `/resume` or `/compact` is enough.
 - **Requires:** nothing.
 - **Path:** `protocols/handoff.md`
-
-## Once you have chosen
-
-Say in one short sentence what you picked and what you left out, and read it together with the code it affects. Right before the first change, say in two short sentences what you will change and what you decided.

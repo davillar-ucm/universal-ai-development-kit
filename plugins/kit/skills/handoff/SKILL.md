@@ -8,6 +8,6 @@ argument-hint: "[what the next session is for, or the path of a handoff file]"
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/start/protocols/handoff.md` and follow it.
 
-If the argument is the path of a handoff file, receive it. Otherwise write a new one: the argument says what the next session is for.
+If the argument is the path of a handoff file, receive it. Otherwise write a new one: the argument says what the next session is for. Reply in the developer's language.
 
 Argument: $ARGUMENTS

@@ -57,7 +57,7 @@ Linking still leaves us some work. These are the parts that go out of date, and 
 | `flow` | [andrej-karpathy-skills](#andrej-karpathy-skills-by-multica-ai) | External | MIT, without a license file | For those who want four short rules and no method |
 | `flow` | [gstack](#gstack-by-garry-tan) | External | MIT | Listed as a complete method. Its test results count as evidence |
 | `flow` | [tstack](#tstack-by-theo-browne) | External | MIT | Optional, to follow a pull request with the GitHub CLI |
-| `flow` | [Ponytail](#ponytail) | Adapt | MIT | One short rule for the simplest complete change. The evals will compare it with the plugin |
+| `flow` | [Ponytail](#ponytail) | External | MIT | Nothing. A short rule taken from it was tried and removed: it did not improve the result |
 | `orchestration` | [Claude Code documentation and Anthropic articles](#claude-code-documentation-and-anthropic-engineering-articles) | Adapt | Linked | Models, effort and when a subagent pays off |
 | `orchestration` | [ICM Architect](#icm-architect) | Adapt | MIT | Progress saved on disk in long tasks |
 | `orchestration` | [autoresearch](#autoresearch-by-andrej-karpathy) | Adapt | MIT, stated in its README | The rules for a loop that runs with nobody watching |
@@ -204,7 +204,8 @@ Linking still leaves us some work. These are the parts that go out of date, and 
 
 - **Worth taking:** list what a change must reach, then use the first option that fully works: code in the project, the language or platform, an installed package, new code. Leave a test on logic that can fail, and end with what was left out.
 - **Risks:** it can build less than the developer wanted when the request is open, and miss bad input that nobody mentioned.
-- **Verdict:** ADAPT. A short rule of our own, credited. The plugin alone costs more than this kit's whole fixed budget.
+- **Our test:** 31 December 2026, Opus 5.6, five cases, one run each. The text of its rules, without its hooks or its map, against plain Claude: both passed our checks in all five, with less code in two and a lower cost in one. A short rule of our own, inside the kit, did not improve on the kit without it either.
+- **Verdict:** EXTERNAL. For those who want its rules always on. The plugin alone costs more than this kit's whole fixed budget.
 
 ### andrej-karpathy-skills, by multica-ai
 

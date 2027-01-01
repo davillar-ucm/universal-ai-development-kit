@@ -8,7 +8,7 @@ Files that were never committed exist nowhere else. Do not delete, stash or over
 
 ## Pull request
 
-- **With the GitHub CLI:** the developer types `/ship`. It commits, pushes, opens the pull request, reviews it and follows it. Claude cannot start it.
+- **With `/ship`,** on GitHub with its CLI, or on GitLab, Bitbucket or Azure DevOps with a token. It commits, pushes, opens the pull request, reviews it and follows it. Only the developer can type it. Show them `git status` first, because it can commit every file that is not committed, and it only looks for secrets in file names. In a public repository it does not commit: do it before, on a branch.
 - **Without it:** `git push -u origin <branch>`, then the official `github` plugin if it is connected, or the link that GitHub prints after the push.
 
 Write the description for someone who has not seen the work:
