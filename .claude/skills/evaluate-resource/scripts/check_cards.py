@@ -1,4 +1,4 @@
-"""Mechanical checks on the cards of docs/research.md and on what the protocols link to.
+"""Mechanical checks on the cards of docs/research.md and on the links of every text of the repository.
 
 Run it from the root of the repository. Python 3.9 or later and Git, nothing else:
 
@@ -20,7 +20,6 @@ from datetime import date
 from pathlib import Path
 
 RESEARCH = Path("docs/research.md")
-TEXTS = (Path("plugins"), Path(".claude/skills"))
 OWN = "https://github.com/davillar-ucm/universal-ai-development-kit/blob/main/"
 MAX_AGE_DAYS = 90
 LICENSE_NAMES = ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING")
@@ -31,6 +30,9 @@ REPO = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)")
 CARD_COMMIT = re.compile(r"commit `([0-9a-f]{7,40})`")
 PINNED = re.compile(r"\b([\w-]+/[\w.-]+)[#@]([0-9a-f]{40})\b")
 REVIEWED = re.compile(r"[Rr]eviewed on (\d{4}-\d{2}-\d{2})")
+FENCE = re.compile(r"(?ms)^ *(`{3,}).*?^ *\1 *$")
+HEADING = re.compile(r"(?m)^#{1,6} +(.+?) *$")
+TARGET = re.compile(r"\]\(([^)\s]+)\)")
 
 
 def fetch(url, limit=200_000):
@@ -52,6 +54,41 @@ def cards(text):
         repo, commit = REPO.search(source), CARD_COMMIT.search(source)
         if repo and commit:
             yield name, repo.group(1), commit.group(1)
+
+
+def texts():
+    """Every Markdown file that is in Git or could be added to it. Ignored files stay out."""
+    listed = subprocess.run(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "*.md"],
+        capture_output=True, text=True, encoding="utf-8", check=True,
+    ).stdout
+    paths = [Path(name) for name in sorted(filter(None, listed.split("\0")))]
+    return {path: path.read_text(encoding="utf-8") for path in paths if path.exists()}
+
+
+def anchors(text):
+    """The names that GitHub gives to the headings of a file."""
+    seen = {}
+    for heading in HEADING.findall(FENCE.sub("", text)):
+        plain = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading)
+        name = re.sub(r"[^\w\- ]", "", plain.lower()).replace(" ", "-")
+        seen[name] = seen.get(name, -1) + 1
+        yield f"{name}-{seen[name]}" if seen[name] else name
+
+
+def own_links(files):
+    """Yield (link, file) for each link to this repository whose file or heading does not exist."""
+    for path, content in files.items():
+        for link in TARGET.findall(FENCE.sub("", content)):
+            inside = link.startswith(OWN)
+            if re.match(r"[a-z]+:", link) and not inside:
+                continue
+            name, _, anchor = (link[len(OWN):] if inside else link).partition("#")
+            target = Path(name) if inside else path.parent / name if name else path
+            if not target.exists():
+                yield link, path.as_posix()
+            elif anchor and target.suffix == ".md" and anchor not in anchors(target.read_text(encoding="utf-8")):
+                yield link, path.as_posix()
 
 
 def license_text(repo, ref):
@@ -90,8 +127,6 @@ def check_card(card):
 
 
 def check_link(url):
-    if url.startswith(OWN):  # our own files are looked up here, so that this works before publishing
-        return url, 200 if Path(url[len(OWN):]).exists() else 404
     status, _ = fetch(url, limit=1)
     return url, status
 
@@ -102,8 +137,7 @@ def main():
         sys.exit("Run this from the root of the repository: docs/research.md is not here.")
     only = " ".join(sys.argv[1:]).lower()
     text = RESEARCH.read_text(encoding="utf-8")
-    files = {RESEARCH: text}
-    files.update({path: path.read_text(encoding="utf-8") for folder in TEXTS for path in sorted(folder.rglob("*.md"))})
+    files = texts()
 
     everything = list(cards(text))
     chosen = [card for card in everything if only in f"{card[0]} {card[1]}".lower()]
@@ -114,7 +148,7 @@ def main():
     if not only:
         for path, content in files.items():
             for url in URL.findall(content):
-                if re.match(r"https?://(localhost|127\.0\.0\.1)", url):
+                if url.startswith(OWN) or re.match(r"https?://(localhost|127\.0\.0\.1)", url):
                     continue
                 where.setdefault(url.split("#")[0].rstrip(".,;:"), path.as_posix())
 
@@ -138,6 +172,10 @@ def main():
     print(f"\n## Installed commits that no card reviewed: {len(wrong)}\n")
     print("\n".join(sorted(set(wrong))) or "None.")
 
+    lost = list(own_links(files))
+    print(f"\n## Links to this repository that lead nowhere: {len(lost)}\n")
+    print("\n".join(f"- {link} ({path})" for link, path in lost) or "None.")
+
     broken = [(url, status) for url, status in link_results if status in (404, 410)]
     unknown = [(url, status) for url, status in link_results if status not in (404, 410) and not 200 <= status < 400]
     print(f"\n## Broken links: {len(broken)} of {len(link_results)}\n")
@@ -153,7 +191,7 @@ def main():
                 old.append(f"- {path.as_posix()}: {found}, {age} days ago")
     print(f"\n## Reviewed more than {MAX_AGE_DAYS} days ago: {len(old)}\n")
     print("\n".join(old) or "None.")
-    return 1 if broken or wrong else 0
+    return 1 if broken or lost or wrong else 0
 
 
 if __name__ == "__main__":

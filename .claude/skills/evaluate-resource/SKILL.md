@@ -65,5 +65,5 @@ Then look at what a script cannot see. With one card, only at the first row:
 2. In `docs/research.md`: the card, with its date, and its row in the summary. A discarded one gets its line too, with the reason, so that nobody evaluates it twice. In the protocols, no prices, versions or figures of tests: they live in the card.
 3. If the text of a protocol changed, try a case that uses it, with the change and without it. Say first how many runs and how much they may cost, and wait. Keep the change only if the result is better.
 4. Update `CHANGELOG.md`, and `THIRD_PARTY.md` if there is something to credit. Raise `version` in `plugins/kit/.claude-plugin/plugin.json`: without that, nobody receives the change. The cards alone do not need a new version.
-5. Run `claude plugin validate .`, `claude plugin validate plugins/kit` and the script again, and show what they print.
+5. Run `bash scripts/check.sh`, which validates the plugin and repeats the script, and show what it prints.
 6. Commit. Push only when the maintainer says so.
